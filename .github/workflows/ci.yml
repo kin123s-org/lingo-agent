@@ -30,4 +30,5 @@ jobs:
         run: |
           npx --yes pnpm@10.34.5 install --frozen-lockfile
           npx --yes pnpm@10.34.5 build:frontend
+          touch .env
           docker compose config --quiet
