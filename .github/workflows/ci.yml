@@ -24,6 +24,9 @@ jobs:
       - name: Test CLI and backend
         run: |
           python -m pip install . -r backend/requirements.txt pytest
+          export LLM_GATEWAY_URL="http://127.0.0.1:9"
+          export DATABASE_URL="sqlite:///${RUNNER_TEMP}/lingo-agent.sqlite3"
+          export OUTPUT_DIR="$RUNNER_TEMP/lingo-agent-output"
           python -m pytest -q
           python -m compileall -q lingo tests
       - name: Validate web build and Compose
