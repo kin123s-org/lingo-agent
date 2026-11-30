@@ -4,6 +4,8 @@ import json
 from unittest.mock import MagicMock
 import pytest
 
+pytest.importorskip("langgraph_process", reason="선택 의존성 langgraph-process(비공개 저장소)가 설치되지 않음")
+
 from lingo.runtimes.base import TranslationTask
 from lingo.runtimes.langgraph.graph import build_translation_graph
 from lingo.runtimes.langgraph.nodes import TranslationNodeContext

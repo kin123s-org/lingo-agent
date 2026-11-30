@@ -6,8 +6,13 @@ import pytest
 
 from lingo.runtimes.base import RuntimeEvent, TranslationTask
 from lingo.runtimes.engine_process_provider import EngineProcessRuntimeProvider
-from lingo.runtimes.langgraph.nodes import TranslationNodeContext
-from lingo.runtimes.langgraph_provider import LangGraphRuntimeProvider
+try:
+    from lingo.runtimes.langgraph.nodes import TranslationNodeContext
+    from lingo.runtimes.langgraph_provider import LangGraphRuntimeProvider
+except ModuleNotFoundError as error:  # 선택 의존성 langgraph-process(비공개 저장소)가 없는 공개 CI
+    if error.name != "langgraph_process":
+        raise
+    TranslationNodeContext = LangGraphRuntimeProvider = None
 from lingo.runtimes.mock_provider import MockRuntimeProvider
 from lingo.runtimes.registry import RuntimeRegistry
 
@@ -49,6 +54,7 @@ def test_engine_process_runtime_fallback(sample_task):
     assert "[EN]" in result.translated_payload["headline"]
 
 
+@pytest.mark.skipif(LangGraphRuntimeProvider is None, reason="선택 의존성 langgraph-process가 설치되지 않음")
 def test_langgraph_runtime_provider(sample_task):
     mock_client = MagicMock()
     mock_client.chat_completion.return_value = json.dumps({
